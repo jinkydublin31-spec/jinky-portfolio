@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Jinky Dublin | Developer</title>
+<title>Jinky Dublin | Portfolio</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
 
 <style>
 
@@ -19,8 +19,41 @@ scroll-behavior:smooth;
 }
 
 body{
-background:#0f172a;
-color:white;
+background:linear-gradient(120deg,#ffe4ec,#f3e8ff);
+overflow-x:hidden;
+color:#4b2c5e;
+}
+
+/* BACKGROUND BLOBS */
+
+.blob{
+position:absolute;
+border-radius:50%;
+filter:blur(80px);
+opacity:.6;
+z-index:-1;
+animation:float 10s infinite ease-in-out;
+}
+
+.blob1{
+width:300px;
+height:300px;
+background:#f9a8d4;
+top:10%;
+left:5%;
+}
+
+.blob2{
+width:350px;
+height:350px;
+background:#c084fc;
+bottom:10%;
+right:5%;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-40px);}
 }
 
 /* NAVBAR */
@@ -29,11 +62,17 @@ nav{
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:20px 80px;
-background:rgba(0,0,0,.3);
-backdrop-filter:blur(10px);
+padding:20px 60px;
+background:rgba(255,255,255,.5);
+backdrop-filter:blur(12px);
 position:sticky;
 top:0;
+z-index:10;
+}
+
+nav h3{
+font-family:'Playfair Display',serif;
+color:#9333ea;
 }
 
 nav ul{
@@ -44,49 +83,53 @@ list-style:none;
 
 nav a{
 text-decoration:none;
-color:white;
-opacity:.8;
+color:#6b21a8;
+transition:.3s;
 }
 
 nav a:hover{
-opacity:1;
+color:#db2777;
 }
 
 /* HERO */
 
 .hero{
-height:90vh;
+height:100vh;
 display:flex;
 flex-direction:column;
 align-items:center;
 justify-content:center;
 text-align:center;
-background:linear-gradient(135deg,#2563eb,#9333ea);
+animation:fadeIn 1.5s ease;
 }
 
 .profile{
-width:150px;
-height:150px;
+width:170px;
+height:170px;
 border-radius:50%;
-border:5px solid white;
-object-fit:cover;
-margin-bottom:20px;
+border:6px solid white;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+transition:.3s;
+}
+
+.profile:hover{
+transform:scale(1.05);
 }
 
 .hero h1{
-font-size:50px;
+font-size:48px;
+font-family:'Playfair Display',serif;
+margin-top:15px;
 }
 
 .hero span{
-color:#facc15;
+color:#db2777;
 }
 
 .hero p{
 margin-top:10px;
-opacity:.9;
+opacity:.8;
 }
-
-/* BUTTONS */
 
 .buttons{
 margin-top:25px;
@@ -96,32 +139,58 @@ gap:15px;
 
 .btn{
 padding:12px 25px;
-border-radius:8px;
+border-radius:30px;
 text-decoration:none;
 font-weight:bold;
+transition:.3s;
 }
 
 .primary{
-background:white;
-color:black;
+background:#db2777;
+color:white;
+box-shadow:0 10px 20px rgba(219,39,119,.4);
+}
+
+.primary:hover{
+transform:translateY(-4px);
 }
 
 .secondary{
-border:2px solid white;
+border:2px solid #db2777;
+color:#db2777;
+}
+
+.secondary:hover{
+background:#db2777;
 color:white;
 }
 
 /* SECTIONS */
 
 section{
-padding:80px;
+padding:80px 40px;
 max-width:1100px;
 margin:auto;
 }
 
+/* GLASS CARD */
+
+.card{
+background:rgba(255,255,255,.4);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+animation:fadeUp 1s ease;
+}
+
+/* TITLE */
+
 .title{
-font-size:30px;
-margin-bottom:30px;
+font-size:32px;
+margin-bottom:20px;
+font-family:'Playfair Display',serif;
+color:#9333ea;
 }
 
 /* SKILLS */
@@ -133,9 +202,15 @@ gap:12px;
 }
 
 .skill{
-background:#1e293b;
+background:white;
 padding:10px 15px;
 border-radius:20px;
+box-shadow:0 5px 10px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.skill:hover{
+transform:scale(1.1);
 }
 
 /* PROJECTS */
@@ -147,14 +222,15 @@ gap:20px;
 }
 
 .project{
-background:#1e293b;
-padding:25px;
-border-radius:10px;
+padding:20px;
+border-radius:15px;
+background:linear-gradient(135deg,#ffffff,#fdf4ff);
+box-shadow:0 10px 20px rgba(0,0,0,.1);
 transition:.3s;
 }
 
 .project:hover{
-transform:translateY(-5px);
+transform:translateY(-8px) scale(1.02);
 }
 
 /* CONTACT */
@@ -163,10 +239,30 @@ transform:translateY(-5px);
 text-align:center;
 }
 
+/* FOOTER */
+
 footer{
 text-align:center;
 padding:20px;
-background:#020617;
+margin-top:40px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 
 </style>
@@ -175,108 +271,89 @@ background:#020617;
 
 <body>
 
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
 <nav>
-
-<h3>JD</h3>
-
+<h3>Jinky</h3>
 <ul>
 <li><a href="#about">About</a></li>
 <li><a href="#skills">Skills</a></li>
 <li><a href="#projects">Projects</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
-
 </nav>
 
 <div class="hero">
 
 <img src="jinky.jpg" class="profile">
 
-<h1>Hello I'm <span>Jinky</span></h1>
+<h1>Hello, I'm <span>Jinky</span></h1>
 
-<p>IT Student | Web Developer | UI Designer</p>
+<p>UI Designer • Creative Thinker</p>
 
 <div class="buttons">
-
 <a href="#projects" class="btn primary">View Projects</a>
-
 <a href="Myresume.pdf" class="btn secondary" download>Download Resume</a>
-
 </div>
 
 </div>
 
 <section id="about">
-
+<div class="card">
 <h2 class="title">About Me</h2>
-
 <p>
-Hi! I’m Jinky Dublin 23 yrs old this year 2026, UI designer passionate about building modern, responsive websites and intuitive user interfaces.
- I enjoy designing that bring ideas to life.
+Hi! I’m Jinky Dublin, a creative UI designer who loves building elegant and user-friendly websites. 
+I enjoy designing modern interfaces that feel simple, clean, and beautiful.
 </p>
-
+</div>
 </section>
 
 <section id="skills">
-
+<div class="card">
 <h2 class="title">Skills</h2>
-
 <div class="skills">
-
 <div class="skill">HTML</div>
 <div class="skill">CSS</div>
-<div class="skill">JavaScript</div>
-<div class="skill">React</div>
 <div class="skill">Figma</div>
 <div class="skill">UI/UX Design</div>
-
 </div>
-
+</div>
 </section>
 
 <section id="projects">
-
 <h2 class="title">Projects</h2>
 
 <div class="projects">
 
 <div class="project">
 <h3>Myrtle School Website</h3>
-<p>Responsive website design for a Christian school.</p>
+<p>Responsive website design for a school.</p>
 </div>
 
 <div class="project">
 <h3>Landing Page</h3>
-<p>Modern landing page design project.</p>
+<p>Modern landing page design.</p>
 </div>
 
 <div class="project">
 <h3>Figma UI Design</h3>
-<p>Website layout and interface design.</p>
+<p>Creative UI prototypes.</p>
 </div>
 
 </div>
-
 </section>
 
 <section id="contact">
-
+<div class="card contact">
 <h2 class="title">Contact</h2>
-
-<div class="contact">
-
 <p>Email: jinkydublin31@gmail.com</p>
-
 <p>Phone: 09543117644</p>
-
 </div>
-
 </section>
 
 <footer>
-
-<p>© 2026 Jinky Dublin</p>
-
+<p>welcome to my Portfolio</p>
 </footer>
 
 </body>
